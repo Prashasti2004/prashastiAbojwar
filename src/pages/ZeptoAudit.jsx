@@ -1,33 +1,35 @@
 import './ZeptoAudit.css';
+import './CaseStudy.css';
 import FadeIn from '../components/FadeIn';
+import Icon from '../components/Icon';
 
 const ZeptoAudit = () => {
     const kpiData = [
         {
             id: 'audit-fleet',
             title: 'Fleet Efficiency',
-            icon: '🚚',
+            icon: 'truck',
             before: '1.2 orders/trip',
             after: '1.8 orders/trip',
-            impact: '↓ Cost Per Delivery ~15%',
+            impact: 'Modelled: ↓ Cost Per Delivery ~15%',
             direction: 'down'
         },
         {
             id: 'audit-inventory',
             title: 'Inventory Shrinkage',
-            icon: '🥬',
+            icon: 'leaf',
             before: '15% wastage',
             after: '4% wastage',
-            impact: '↑ Gross Margin +11pts',
+            impact: 'Modelled: ↑ Gross Margin +11pts',
             direction: 'up'
         },
         {
             id: 'audit-refunds',
             title: 'Refund Leakage',
-            icon: '🔄',
+            icon: 'refresh',
             before: '2.5% refund rate',
             after: '1.1% refund rate',
-            impact: '↓ OpEx ~56%',
+            impact: 'Modelled: ↓ OpEx ~56%',
             direction: 'down'
         }
     ];
@@ -46,6 +48,9 @@ const ZeptoAudit = () => {
                 <FadeIn>
                     <header className="audit-header">
                         <h1 className="audit-title">Zepto Efficiency Audit</h1>
+                        <p className="not-affiliated-note">
+                            Self-initiated case study built on public information. Not affiliated with or commissioned by any company named.
+                        </p>
                         <p className="audit-subtitle">
                             Operational levers to improve unit economics across fleet, inventory, and support
                         </p>
@@ -66,16 +71,16 @@ const ZeptoAudit = () => {
                                     className="kpi-card interactive"
                                     onClick={() => scrollToSection(kpi.id)}
                                 >
-                                    <div className="kpi-icon">{kpi.icon}</div>
+                                    <div className="kpi-icon"><Icon name={kpi.icon} size={24} /></div>
                                     <h3 className="kpi-title">{kpi.title}</h3>
                                     <div className="kpi-metrics">
                                         <div className="metric before">
-                                            <span className="metric-label">Before</span>
+                                            <span className="metric-label">Est. today</span>
                                             <span className="metric-value">{kpi.before}</span>
                                         </div>
                                         <div className="metric-arrow">→</div>
                                         <div className="metric after">
-                                            <span className="metric-label">Target</span>
+                                            <span className="metric-label">Modelled target</span>
                                             <span className="metric-value">{kpi.after}</span>
                                         </div>
                                     </div>
@@ -125,19 +130,19 @@ const ZeptoAudit = () => {
                                                 <div className="bar before" style={{ height: '67%' }}>
                                                     <span className="bar-label">1.2</span>
                                                 </div>
-                                                <span className="bar-caption">Before</span>
+                                                <span className="bar-caption">Est. today</span>
                                             </div>
                                             <div className="bar-group">
                                                 <div className="bar after" style={{ height: '100%' }}>
                                                     <span className="bar-label">1.8</span>
                                                 </div>
-                                                <span className="bar-caption">Target</span>
+                                                <span className="bar-caption">Modelled target</span>
                                             </div>
                                         </div>
                                     </div>
                                     <div className="impact-callout">
-                                        <span className="impact-icon">💰</span>
-                                        <span>Cost per Delivery ↓ ~15%</span>
+                                        <span className="impact-icon"><Icon name="wallet" size={18} /></span>
+                                        <span>Modelled: Cost per Delivery ↓ ~15%</span>
                                     </div>
                                 </div>
                             </div>
@@ -158,19 +163,19 @@ const ZeptoAudit = () => {
                                                 <div className="bar before" style={{ height: '100%' }}>
                                                     <span className="bar-label">15%</span>
                                                 </div>
-                                                <span className="bar-caption">Before</span>
+                                                <span className="bar-caption">Est. today</span>
                                             </div>
                                             <div className="bar-group">
                                                 <div className="bar after" style={{ height: '27%' }}>
                                                     <span className="bar-label">4%</span>
                                                 </div>
-                                                <span className="bar-caption">Target</span>
+                                                <span className="bar-caption">Modelled target</span>
                                             </div>
                                         </div>
                                     </div>
                                     <div className="impact-callout green">
-                                        <span className="impact-icon">📈</span>
-                                        <span>Gross Margin ↑ +11pts</span>
+                                        <span className="impact-icon"><Icon name="trend" size={18} /></span>
+                                        <span>Modelled: Gross Margin ↑ +11pts</span>
                                     </div>
                                 </div>
                                 <div className="section-content">
@@ -227,13 +232,13 @@ const ZeptoAudit = () => {
                                                 <div className="bar before" style={{ height: '100%' }}>
                                                     <span className="bar-label">2.5%</span>
                                                 </div>
-                                                <span className="bar-caption">Before</span>
+                                                <span className="bar-caption">Est. today</span>
                                             </div>
                                             <div className="bar-group">
                                                 <div className="bar after" style={{ height: '44%' }}>
                                                     <span className="bar-label">1.1%</span>
                                                 </div>
-                                                <span className="bar-caption">Target</span>
+                                                <span className="bar-caption">Modelled target</span>
                                             </div>
                                         </div>
                                     </div>
@@ -268,7 +273,7 @@ const ZeptoAudit = () => {
                                     <div className="org-chart">
                                         <div className="org-node ceo bottleneck">
                                             <span>CEO (Founder)</span>
-                                            <span className="bottleneck-label">⚠️ Bottleneck</span>
+                                            <span className="bottleneck-label"><Icon name="alert" size={18} /> Bottleneck</span>
                                         </div>
                                         <div className="org-connector"></div>
                                         <div className="org-row">
@@ -358,7 +363,7 @@ const ZeptoAudit = () => {
                                         </tr>
                                         <tr className="not-founder-row">
                                             <td>Day-to-day Firefighting</td>
-                                            <td><span className="owner-tag not-founder">❌ Not Founder</span></td>
+                                            <td><span className="owner-tag not-founder"><Icon name="x" size={18} /> Not Founder</span></td>
                                         </tr>
                                     </tbody>
                                 </table>

@@ -1,0 +1,90 @@
+/* Calm Systems layer for the two long-form case-study pages (ZeptoAI, ZeptoAudit).
+   Loaded after their own CSS so these rules win. */
+
+.page-zepto-ai,
+.page-zepto-audit {
+    padding-top: 40px !important;
+}
+
+.ai-project-header,
+.audit-header {
+    text-align: left !important;
+    border-bottom: 1.5px solid var(--ink) !important;
+    padding-bottom: 56px !important;
+    margin-bottom: 64px !important;
+}
+
+.ai-project-title,
+.audit-title {
+    font-family: var(--font-serif) !important;
+    font-weight: 400 !important;
+    font-size: var(--fs-display-xl) !important;
+    line-height: .98 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--ink) !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    margin-bottom: 20px !important;
+}
+
+.ai-project-subtitle,
+.audit-subtitle {
+    font-size: var(--fs-lead) !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    color: var(--ink-2) !important;
+    max-width: 680px !important;
+    margin-left: 0 !important;
+}
+
+.ai-project-header .not-affiliated-note,
+.audit-header .not-affiliated-note { margin-left: 0; }
+
+.ai-badge,
+.audit-intent {
+    display: inline-flex !important;
+    align-items: center;
+    font-family: var(--font-mono) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase;
+    padding: 6px 10px !important;
+    border-radius: var(--r-sm) !important;
+    background: var(--marigold-soft) !important;
+    color: var(--marigold-ink) !important;
+    border: none !important;
+}
+
+.ai-section-title,
+.group-title,
+.audit-section-title {
+    font-family: var(--font-serif) !important;
+    font-weight: 400 !important;
+    font-size: var(--fs-h1) !important;
+    line-height: 1.05 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--ink) !important;
+}
+
+.ds-icon {
+    display: inline-block;
+    vertical-align: -0.2em;
+    flex-shrink: 0;
+}
+
+.overview-card-icon .ds-icon,
+.flow-node-icon .ds-icon,
+.unique-icon .ds-icon,
+.kpi-icon .ds-icon { color: var(--blue); vertical-align: middle; }
+
+.ai-project-header *,
+.audit-header * {
+    text-align: left !important;
+}
+
+.ai-project-header > *,
+.audit-header > * {
+    margin-left: 0 !important;
+    justify-content: flex-start !important;
+}

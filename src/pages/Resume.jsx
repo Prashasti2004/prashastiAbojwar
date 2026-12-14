@@ -1,27 +1,28 @@
 import './Resume.css';
+import { Download } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
+import Highlight from '../components/Highlight';
 
 import resumePDF from '../assets/Prashasti_resume.pdf';
 
 const Resume = () => {
     return (
-        <div className="page-resume section-padding">
+        <div className="page-resume">
             <div className="container">
                 <FadeIn>
-                    <div className="resume-header">
-                        <div>
-                            <h1 className="page-title">Resume</h1>
-                            <p className="resume-subtitle">Founder’s Office | Strategy | Execution | Systems</p>
+                    <header className="resume-header">
+                        <div className="resume-header-copy">
+                            <p className="eyebrow">Journey · résumé</p>
+                            <h1 className="display-xl resume-title">
+                                Aerospace, firmware, <Highlight>then product.</Highlight>
+                            </h1>
+                            <p className="lead resume-subtitle">Software Engineer · AI Builder · Product</p>
                         </div>
-                        <a href={resumePDF} download="Prashasti_Resume.pdf" className="button-primary">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '6px' }}>
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
+                        <a href={resumePDF} download="Prashasti_Resume.pdf" className="btn btn-primary">
+                            <Download size={18} strokeWidth={1.75} aria-hidden="true" />
                             Download PDF
                         </a>
-                    </div>
+                    </header>
                 </FadeIn>
 
                 <div className="resume-paper">
@@ -47,13 +48,14 @@ const Resume = () => {
                             <div className="resume-item">
                                 <div className="resume-item-header">
                                     <h3>Product Management</h3>
-                                    <span>Jul 2026 - Present</span>
+                                    <span>Jul 2026 – Nov 2026</span>
                                 </div>
                                 <p className="company-name">Epifi (Tetriz)</p>
                                 <ul>
-                                    <li>Built GTM automation for outbound pipeline (Sales Nav → Apollo → HubSpot) on 6.2K+ ICP leads</li>
-                                    <li>Owned 0→1 social media strategy on Instagram, YouTube & TikTok for organic brand growth</li>
+                                    <li>Built and owned the GTM automation engine: outbound pipeline (Sales Nav → Apollo → HubSpot) and lead scoring on 6.2K+ ICP leads</li>
+                                    <li>Built with Claude, Sales Navigator, Apollo and HubSpot.</li>
                                     <li>Set up & scaled AI content engine turning daily trend signals into fact-checked blog & LinkedIn posts</li>
+                                    <li>Owned 0→1 social media strategy on Instagram, YouTube & TikTok for organic brand growth</li>
                                     <li className="resume-impact">
                                         <strong>Impact:</strong> 35K+ organic views on a single reel; ~5x outbound reply rate (0.2% → 1.2%) in a month
                                     </li>
@@ -62,7 +64,7 @@ const Resume = () => {
 
                             <div className="resume-item">
                                 <div className="resume-item-header">
-                                    <h3>Software Dev</h3>
+                                    <h3>Software Engineer (Firmware)</h3>
                                     <span>Jun 2025 - Jul 2026</span>
                                 </div>
                                 <p className="company-name">Geminus Tech (Client: Toshiba)</p>
@@ -71,6 +73,7 @@ const Resume = () => {
                                     <li>Analyzed firmware logs to diagnose post-launch SSD failures impacting enterprise customer deployments</li>
                                     <li>Implemented root-cause debugging workflows, significantly improving turnaround time for critical issues</li>
                                     <li>Identify NVMe protocol bottlenecks affecting drive stability, reducing recurring performance escalations</li>
+                                    <li>Worked with SPDK, DPDK and Linux kernel internals; member of an AI research team exploring storage for AI workloads (details under NDA).</li>
                                     <li className="resume-impact">
                                         <strong>Impact:</strong> Reduced recurring firmware issue turnaround time by 25%, strengthening pre-release validation
                                     </li>
@@ -88,9 +91,6 @@ const Resume = () => {
                                     <li>Designed and optimized touch-based interface for HPLC hardware system, enhancing operational usability</li>
                                     <li>Re-architected UI workflows to improve navigation clarity and reduce user interaction friction</li>
                                     <li>Implemented multi-profile storage system enabling personalized configurations and workflow flexibility</li>
-                                    <li className="resume-impact">
-                                        <strong>Impact:</strong> Improved overall device usability by 35%, accelerating adoption across end users
-                                    </li>
                                 </ul>
                             </div>
                         </section>
@@ -100,47 +100,6 @@ const Resume = () => {
                     <FadeIn delay={0.2}>
                         <section className="resume-section">
                             <h2>Key Projects</h2>
-
-                            <div className="resume-item">
-                                <div className="resume-item-header">
-                                    <h3>Founder's Office Shadow Project | Quick-Commerce</h3>
-                                    <span>2026</span>
-                                </div>
-                                <p className="item-tagline">Simulated end-to-end Founder's Office ownership for a high-burn, multi-city quick-commerce startup</p>
-                                <ul>
-                                    <li>Diagnosed unit economics of 8 dark stores, identifying 18% burn inefficiencies & city-level execution gaps</li>
-                                    <li>Authored decision memos outlining trade-offs, SOPs & built KPI dashboards for weekly CEO reviews</li>
-                                    <li>Delivered a 30-60-90 day roadmap projecting 12–15% cost optimization & improved store-level CM</li>
-                                </ul>
-                            </div>
-
-                            <div className="resume-item">
-                                <div className="resume-item-header">
-                                    <h3>AI System to Reduce CEO Cognitive Load</h3>
-                                    <span>2026</span>
-                                </div>
-                                <p className="item-tagline">Built an AI-powered executive agent using n8n to reduce decision fatigue and reporting overload</p>
-                                <ul>
-                                    <li>Converted raw operational metrics across 5+ functions into weekly executive summaries and briefs</li>
-                                    <li>Designed risk-scoring & prioritization logic to flag high-impact issues requiring immediate attention</li>
-                                    <li className="resume-impact">
-                                        <strong>Impact:</strong> Reduced manual reporting effort by 60% while improving decision turnaround speed by 35%
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div className="resume-item">
-                                <div className="resume-item-header">
-                                    <h3>Startup Efficiency Audit | Self-Project</h3>
-                                    <span>2026</span>
-                                </div>
-                                <p className="item-tagline">Conducted structured operational audit to improve unit economics with fleet, inventory & support functions</p>
-                                <ul>
-                                    <li>Modeled cost leakages across delivery, perishables & refunds, identifying 15–56% efficiency improvement</li>
-                                    <li>Designed dynamic batching, markdown pricing & AI refund validation with risk-tier scoring +11pt margins</li>
-                                    <li>Built KPI and ownership framework shifting from founder-centric to scalable, city-level accountability</li>
-                                </ul>
-                            </div>
 
                             <div className="resume-item">
                                 <div className="resume-item-header">
@@ -155,6 +114,82 @@ const Resume = () => {
                                     <li className="resume-impact">
                                         <strong>Impact:</strong> Achieved 98.5% satellite image classification accuracy through architecture optimization and experiments
                                     </li>
+                                </ul>
+                            </div>
+
+
+                            <div className="resume-item">
+                                <div className="resume-item-header">
+                                    <h3>Track Opts | Self-Project</h3>
+                                    <span>2024</span>
+                                </div>
+                                <p className="item-tagline">Flight route optimiser minimising travel time and cost</p>
+                                <ul>
+                                    <li>Used dynamic programming and A* search to optimise routes</li>
+                                    <li>About 20% lower travel time and cost across 200+ distance and time constraints</li>
+                                </ul>
+                            </div>
+
+                            <div className="resume-item">
+                                <div className="resume-item-header">
+                                    <h3>Movie Match | Self-Project</h3>
+                                    <span>2024</span>
+                                </div>
+                                <p className="item-tagline">Genre-based movie recommender</p>
+                                <ul>
+                                    <li>Preprocessed 7K records with NumPy and pandas; NLTK + Multinomial Naive Bayes for genre sentiment analysis (98.77% accuracy)</li>
+                                    <li>Flask web interface using CountVectorizer and cosine similarity</li>
+                                </ul>
+                            </div>
+
+                            <div className="resume-item">
+                                <div className="resume-item-header">
+                                    <h3>Opportunity Hub | NullClass</h3>
+                                    <span>2024</span>
+                                </div>
+                                <p className="item-tagline">Full-stack job portal connecting students with internships, with an admin panel</p>
+                                <ul>
+                                    <li>Built with MongoDB, Express, React, Node, Redux and Firebase Auth</li>
+                                </ul>
+                            </div>
+
+
+                            <div className="resume-item">
+                                <div className="resume-item-header">
+                                    <h3>Founder's Office Shadow Project | Quick-Commerce <span className="case-study-label">Independent case study</span></h3>
+                                    <span>2026</span>
+                                </div>
+                                <p className="item-tagline">Simulated end-to-end Founder's Office ownership for a high-burn, multi-city quick-commerce startup</p>
+                                <ul>
+                                    <li>Modelled unit economics of 8 dark stores, identifying an estimated 18% burn inefficiency & city-level execution gaps</li>
+                                    <li>Authored decision memos outlining trade-offs, SOPs & built KPI dashboards for weekly CEO reviews</li>
+                                    <li>Drafted a 30-60-90 day roadmap with a modelled 12–15% cost optimisation & improved store-level CM</li>
+                                </ul>
+                            </div>
+
+                            <div className="resume-item">
+                                <div className="resume-item-header">
+                                    <h3>AI System to Reduce CEO Cognitive Load <span className="case-study-label">Independent case study</span></h3>
+                                    <span>2026</span>
+                                </div>
+                                <p className="item-tagline">Built an AI-powered executive agent using n8n to reduce decision fatigue and reporting overload</p>
+                                <ul>
+                                    <li>Converted raw operational metrics across 5+ functions into weekly executive summaries and briefs</li>
+                                    <li>Designed risk-scoring & prioritization logic to flag high-impact issues requiring immediate attention</li>
+                                    <li>Built with n8n, OpenAI and Google Sheets; runs end to end from raw metrics to a ready-to-read brief with prioritised decisions</li>
+                                </ul>
+                            </div>
+
+                            <div className="resume-item">
+                                <div className="resume-item-header">
+                                    <h3>Startup Efficiency Audit <span className="case-study-label">Independent case study</span></h3>
+                                    <span>2026</span>
+                                </div>
+                                <p className="item-tagline">Conducted structured operational audit to improve unit economics with fleet, inventory & support functions</p>
+                                <ul>
+                                    <li>Modelled cost leakage across delivery, perishables & refunds, estimating 15–56% efficiency improvements</li>
+                                    <li>Designed dynamic batching, markdown pricing & AI refund validation with risk-tier scoring (modelled +11pt gross margin)</li>
+                                    <li>Built KPI and ownership framework shifting from founder-centric to scalable, city-level accountability</li>
                                 </ul>
                             </div>
                         </section>
@@ -221,16 +256,19 @@ const Resume = () => {
                                     <h3>Skills</h3>
                                     <div className="skills-badge-list">
                                         <div className="skill-group">
-                                            <span className="skill-label">Strategy & Ops:</span> unit economics | KPIs | SOPs
+                                            <span className="skill-label">Systems:</span> C | C++ | Linux | NVMe | SPDK | DPDK | ESP32 / Arduino C | LVGL
                                         </div>
                                         <div className="skill-group">
-                                            <span className="skill-label">GTM:</span> outbound | lead gen | ICP | CRM | SEO/AEO
+                                            <span className="skill-label">ML & Data:</span> Python | NumPy | pandas | NLTK | scikit-learn | CNNs | ViT | Tableau | SQL
                                         </div>
                                         <div className="skill-group">
-                                            <span className="skill-label">Tech:</span> C | C++ | SQL | python | React | Node | Next
+                                            <span className="skill-label">AI Agents:</span> Claude | RAG | n8n
                                         </div>
                                         <div className="skill-group">
-                                            <span className="skill-label">AI & Tools:</span> n8n | Claude | HubSpot | Apollo
+                                            <span className="skill-label">Product & GTM:</span> product ownership | outbound | ICP | CRM | content engines | unit economics | KPIs
+                                        </div>
+                                        <div className="skill-group">
+                                            <span className="skill-label">Web:</span> React | Next | Node | Express | Redux | Firebase | Jest
                                         </div>
                                     </div>
                                 </div>

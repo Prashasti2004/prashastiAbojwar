@@ -19,7 +19,7 @@
     font-weight: 700;
     letter-spacing: -0.03em;
     margin-bottom: var(--spacing-sm);
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    background: var(--night);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -67,7 +67,7 @@
 }
 
 .kpi-card {
-    background: #fafbfc;
+    background: #F4F6F3;
     border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: var(--spacing-md);
@@ -83,7 +83,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #10b981, #3b82f6);
+    background: linear-gradient(90deg, #2E6A4E, #1F3A68);
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -95,7 +95,7 @@
 .kpi-card.interactive:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
-    border-color: #3b82f6;
+    border-color: #1F3A68;
 }
 
 .kpi-card.interactive:hover::before {
@@ -147,11 +147,11 @@
 }
 
 .metric.before .metric-value {
-    color: #d97706;
+    color: #B7791F;
 }
 
 .metric.after .metric-value {
-    color: #059669;
+    color: #2E6A4E;
 }
 
 .metric-arrow {
@@ -168,13 +168,13 @@
 }
 
 .kpi-impact.down {
-    background: #ecfdf5;
-    color: #059669;
+    background: #DCEBE1;
+    color: #2E6A4E;
 }
 
 .kpi-impact.up {
-    background: #ecfdf5;
-    color: #059669;
+    background: #DCEBE1;
+    color: #2E6A4E;
 }
 
 /* Audit Groups */
@@ -196,14 +196,14 @@
 .audit-section {
     margin-bottom: var(--spacing-xl);
     padding: var(--spacing-lg);
-    background: #fafbfc;
+    background: #F4F6F3;
     border-radius: 16px;
     border: 1px solid var(--border-color);
     scroll-margin-top: 100px;
 }
 
 .audit-section.alt {
-    background: #f8fafc;
+    background: #F4F6F3;
 }
 
 .section-number {
@@ -271,10 +271,10 @@
 }
 
 .content-block .callout {
-    background: #fef3c7;
+    background: #FDF0CF;
     padding: 8px 12px;
     border-radius: 6px;
-    border-left: 3px solid #d97706;
+    border-left: 3px solid #B7791F;
     font-size: 0.85rem;
 }
 
@@ -294,7 +294,7 @@
     content: '→';
     position: absolute;
     left: 0;
-    color: #059669;
+    color: #2E6A4E;
 }
 
 /* Charts */
@@ -350,11 +350,11 @@
 }
 
 .bar.before {
-    background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+    background: linear-gradient(180deg, #fbbf24 0%, #B7791F 100%);
 }
 
 .bar.after {
-    background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+    background: linear-gradient(180deg, #34d399 0%, #2E6A4E 100%);
 }
 
 .bar:hover {
@@ -381,19 +381,19 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
+    background: #DCEBE1;
+    border: 1px solid #B9D8C4;
     border-radius: 8px;
     padding: 10px 14px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #059669;
+    color: #2E6A4E;
 }
 
 .impact-callout.green {
-    background: #ecfdf5;
-    border-color: #a7f3d0;
-    color: #059669;
+    background: #DCEBE1;
+    border-color: #B9D8C4;
+    color: #2E6A4E;
 }
 
 .impact-icon {
@@ -406,7 +406,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: #f1f5f9;
+    background: #ECEFEA;
     border-radius: 8px;
     padding: 12px;
 }
@@ -453,7 +453,7 @@
 }
 
 .summary-table thead {
-    background: #f8fafc;
+    background: #F4F6F3;
 }
 
 .summary-table th {
@@ -475,18 +475,18 @@
 }
 
 .summary-table tbody tr:hover {
-    background: #fafbfc;
+    background: #F4F6F3;
 }
 
 .metric-before {
-    color: #d97706;
+    color: #B7791F;
     font-weight: 500;
 }
 
 .metric-after {
-    color: #059669;
+    color: #2E6A4E;
     font-weight: 600;
-    background: #ecfdf5;
+    background: #DCEBE1;
     border-radius: 4px;
     padding: 4px 8px;
 }
@@ -502,7 +502,7 @@
 }
 
 .impact-tag.down {
-    background: #dbeafe;
+    background: #E3E9F4;
     color: #1d4ed8;
 }
 
@@ -515,7 +515,7 @@
 .audit-footer {
     text-align: center;
     padding: var(--spacing-lg);
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    background: linear-gradient(135deg, #F4F6F3 0%, #ECEFEA 100%);
     border-radius: 12px;
     border: 1px solid var(--border-color);
 }
@@ -566,8 +566,8 @@
 }
 
 .org-diagram.future {
-    border-color: #10b981;
-    background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+    border-color: #2E6A4E;
+    background: linear-gradient(180deg, #ffffff 0%, #DCEBE1 100%);
 }
 
 .org-diagram-title {
@@ -588,7 +588,7 @@
 }
 
 .org-node {
-    background: #f8fafc;
+    background: #F4F6F3;
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 8px 14px;
@@ -600,33 +600,33 @@
 }
 
 .org-node:hover {
-    background: #f1f5f9;
+    background: #ECEFEA;
 }
 
 .org-node.ceo {
-    background: #1e293b;
+    background: #131A2A;
     color: white;
-    border-color: #1e293b;
+    border-color: #131A2A;
 }
 
 .org-node.bottleneck {
     position: relative;
-    background: #fef3c7;
-    border-color: #d97706;
-    color: #92400e;
+    background: #FDF0CF;
+    border-color: #B7791F;
+    color: #6B4A00;
 }
 
 .bottleneck-label {
     display: block;
     font-size: 0.65rem;
     margin-top: 4px;
-    color: #d97706;
+    color: #B7791F;
 }
 
 .org-node.founders-office {
-    background: #dbeafe;
-    border-color: #3b82f6;
-    color: #1e40af;
+    background: #E3E9F4;
+    border-color: #1F3A68;
+    color: #1F3A68;
     padding: 12px 16px;
 }
 
@@ -651,9 +651,9 @@
 }
 
 .org-node.cluster {
-    background: #ecfdf5;
-    border-color: #10b981;
-    color: #065f46;
+    background: #DCEBE1;
+    border-color: #2E6A4E;
+    color: #2E6A4E;
 }
 
 .org-node.small {
@@ -687,13 +687,13 @@
 }
 
 .org-subtext.success {
-    color: #059669;
+    color: #2E6A4E;
     font-weight: 500;
 }
 
 .org-arrow {
     font-size: 2rem;
-    color: #10b981;
+    color: #2E6A4E;
     font-weight: bold;
     padding: 0 var(--spacing-sm);
 }
@@ -724,7 +724,7 @@
 }
 
 .decision-table thead {
-    background: #f8fafc;
+    background: #F4F6F3;
 }
 
 .decision-table th {
@@ -746,7 +746,7 @@
 }
 
 .decision-table tbody tr:hover {
-    background: #fafbfc;
+    background: #F4F6F3;
 }
 
 .decision-table td:first-child {
@@ -764,23 +764,23 @@
 }
 
 .owner-tag.founder {
-    background: #1e293b;
+    background: #131A2A;
     color: white;
 }
 
 .owner-tag.fo {
-    background: #dbeafe;
-    color: #1e40af;
+    background: #E3E9F4;
+    color: #1F3A68;
 }
 
 .owner-tag.ops {
-    background: #f3e8ff;
-    color: #6b21a8;
+    background: #E3E9F4;
+    color: #1F3A68;
 }
 
 .owner-tag.cluster {
-    background: #ecfdf5;
-    color: #065f46;
+    background: #DCEBE1;
+    color: #2E6A4E;
 }
 
 .owner-tag.not-founder {
@@ -848,7 +848,7 @@
 }
 
 .pyramid-level.north-star {
-    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    background: linear-gradient(135deg, #1F3A68 0%, #1F3A68 100%);
     color: white;
     width: 100%;
     max-width: 280px;
@@ -869,8 +869,8 @@
 }
 
 .pyramid-level.mid-tier {
-    background: #dbeafe;
-    color: #1e40af;
+    background: #E3E9F4;
+    color: #1F3A68;
     width: 100%;
     max-width: 320px;
     gap: 12px;
@@ -885,7 +885,7 @@
 }
 
 .pyramid-level.base-tier {
-    background: #f1f5f9;
+    background: #ECEFEA;
     color: var(--text-secondary);
     width: 100%;
     max-width: 360px;
@@ -909,11 +909,11 @@
 }
 
 .logic-flow.bottom-up {
-    border-left: 3px solid #10b981;
+    border-left: 3px solid #2E6A4E;
 }
 
 .logic-flow.top-down {
-    border-left: 3px solid #3b82f6;
+    border-left: 3px solid #1F3A68;
 }
 
 .logic-arrow {
@@ -922,11 +922,11 @@
 }
 
 .logic-flow.bottom-up .logic-arrow {
-    color: #10b981;
+    color: #2E6A4E;
 }
 
 .logic-flow.top-down .logic-arrow {
-    color: #3b82f6;
+    color: #1F3A68;
 }
 
 .logic-steps {
@@ -986,7 +986,7 @@
 }
 
 .kpi-ownership-table tbody tr:hover {
-    background: #fafbfc;
+    background: #F4F6F3;
 }
 
 .kpi-ownership-table td:first-child {
@@ -1008,13 +1008,13 @@
 }
 
 .owner-mini.ops {
-    background: #f3e8ff;
-    color: #6b21a8;
+    background: #E3E9F4;
+    color: #1F3A68;
 }
 
 .owner-mini.finance {
-    background: #fef3c7;
-    color: #92400e;
+    background: #FDF0CF;
+    color: #6B4A00;
 }
 
 .owner-mini.supply {
@@ -1023,8 +1023,8 @@
 }
 
 .owner-mini.fo {
-    background: #dbeafe;
-    color: #1e40af;
+    background: #E3E9F4;
+    color: #1F3A68;
 }
 
 .fo-owned {
@@ -1032,5 +1032,5 @@
 }
 
 .fo-owned:hover {
-    background: #dbeafe !important;
+    background: #E3E9F4 !important;
 }

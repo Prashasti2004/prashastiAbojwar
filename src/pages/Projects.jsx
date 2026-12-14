@@ -1,109 +1,172 @@
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import './Projects.css';
 import FadeIn from '../components/FadeIn';
+import Highlight from '../components/Highlight';
+import { SECTIONS, projects, projectsBySection } from '../data/projects';
 
-const Projects = () => {
-    const projects = [
-        {
-            id: 'shadow-project',
-            title: "Founder's Office Shadow Project",
-            problem: 'Series A founder drowning in operational noise; unable to distinguish signal from noise for strategic planning.',
-            approach: 'Established weekly execution cadence: Monday priority alignment, Friday retro, and async decision memos for non-blocking items.',
-            outcome: 'Reserved founder focus for product & hiring. 30% reduction in ad-hoc focused meetings.',
-            deliverable: 'Notion Operating OS + Weekly Sync Template',
-            link: null
-        },
-        {
-            id: 'ai-reducer',
-            title: 'AI Cognitive Load Reducer',
-            problem: 'High-velocity decision fatigue. Founder spending 2 hours/day catching up on context across Slack and email.',
-            approach: 'Built an automated context engine that summarizes trade-offs and surfaces only "blocking" decisions.',
-            outcome: 'Reduced "catch-up" time by 80%. Decisions made 2x faster with higher confidence.',
-            deliverable: 'Python/LangChain Agent + Slack Bot',
-            link: '/projects/zepto-ceo-ai'
-        },
-        {
-            id: 'efficiency-audit',
-            title: 'Efficiency Audit + KPI Dashboard',
-            problem: 'Team scaling headcount but shipping velocity slowed. "Busy work" masquerading as progress.',
-            approach: 'Audited workflows to kill 2 zombie processes. Defined one North Star metric + 3 operating KPIs.',
-            outcome: 'Realigned team. Weekly reviews now focus on "why we missed" vs "what did we do".',
-            deliverable: 'Live Metabase Dashboard + SQL Data Pipeline',
-            link: '/zepto-audit'
-        }
-    ];
+const LINK_LABELS = { github: 'GitHub', demo: 'Demo', post: 'Post' };
+
+const SECTION_TONE = {
+    'product-ai': 'tag',
+    ml: 'tag tag-sage',
+    systems: 'tag tag-marigold',
+    fullstack: 'tag tag-neutral',
+    'product-thinking': 'tag tag-marigold',
+};
+
+// HashRouter owns the URL hash, so in-page anchors are scrolled to manually.
+const scrollToId = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 100;
+        window.scrollTo({ top, behavior: 'smooth' });
+    }
+};
+
+const ProjectArticle = ({ project, index }) => {
+    const links = Object.entries(project.links || {}).filter(([, url]) => url);
+    const rows = [
+        ['Problem', project.problem],
+        ['How it works', project.how],
+        ['Result', project.result],
+    ].filter(([, v]) => v);
 
     return (
-        <div className="page-projects section-padding">
-            <div className="container">
-                <FadeIn>
-                    <h1 className="page-title">Selected Projects</h1>
-                </FadeIn>
-                <div className="projects-list">
-                    {projects.map((project, i) => (
-                        <FadeIn key={project.id} delay={i * 0.1}>
-                            {project.link ? (
-                                <Link to={project.link} className="project-link">
-                                    <article className="project-case-study clickable" id={project.id}>
-                                        <h2 className="case-title">
-                                            {project.title}
-                                            <span className="view-details">View Case Study →</span>
-                                        </h2>
-
-                                        <div className="case-section">
-                                            <h3>Business Problem</h3>
-                                            <p>{project.problem}</p>
-                                        </div>
-
-                                        <div className="case-section">
-                                            <h3>Approach</h3>
-                                            <p>{project.approach}</p>
-                                        </div>
-
-                                        <div className="case-section">
-                                            <h3>Impact</h3>
-                                            <p>{project.outcome}</p>
-                                        </div>
-
-                                        <div className="case-section artifact-reveal" style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px dashed var(--border-color)' }}>
-                                            <h3 style={{ fontSize: '0.75rem', marginBottom: '4px' }}>Build Artifact</h3>
-                                            <p style={{ fontSize: '0.9rem', fontFamily: 'monospace', color: 'var(--text-secondary)' }}>
-                                                {project.deliverable}
-                                            </p>
-                                        </div>
-                                    </article>
-                                </Link>
-                            ) : (
-                                <article className="project-case-study" id={project.id}>
-                                    <h2 className="case-title">{project.title}</h2>
-
-                                    <div className="case-section">
-                                        <h3>Business Problem</h3>
-                                        <p>{project.problem}</p>
-                                    </div>
-
-                                    <div className="case-section">
-                                        <h3>Approach</h3>
-                                        <p>{project.approach}</p>
-                                    </div>
-
-                                    <div className="case-section">
-                                        <h3>Impact</h3>
-                                        <p>{project.outcome}</p>
-                                    </div>
-
-                                    <div className="case-section artifact-reveal" style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px dashed var(--border-color)' }}>
-                                        <h3 style={{ fontSize: '0.75rem', marginBottom: '4px' }}>Build Artifact</h3>
-                                        <p style={{ fontSize: '0.9rem', fontFamily: 'monospace', color: 'var(--text-secondary)' }}>
-                                            {project.deliverable}
-                                        </p>
-                                    </div>
-                                </article>
-                            )}
-                        </FadeIn>
-                    ))}
+        <article className="work-card" id={project.id}>
+            <header className="work-card-head">
+                <span className="mono work-card-num">{String(index).padStart(2, '0')}</span>
+                <div className="work-card-titles">
+                    <div className="work-labels">
+                        {project.caseStudy && <span className="tag tag-marigold">Independent case study</span>}
+                        {project.status === 'in-progress' && <span className="tag tag-marigold">In progress</span>}
+                        {project.nda && <span className="tag tag-neutral">Details under NDA</span>}
+                    </div>
+                    <h3 className="work-card-title">{project.title}</h3>
+                    {project.context && <p className="mono work-card-context">{project.context}</p>}
                 </div>
-            </div>
+            </header>
+
+            {rows.length > 0 && (
+                <dl className="work-rows">
+                    {rows.map(([k, v]) => (
+                        <div key={k} className={`work-row ${k === 'Result' ? 'is-result' : ''}`}>
+                            <dt className="eyebrow">{k}</dt>
+                            <dd>{v}</dd>
+                        </div>
+                    ))}
+                </dl>
+            )}
+
+            {(project.stack?.length > 0 || links.length > 0 || project.detail) && (
+                <footer className="work-card-foot">
+                    {project.stack?.length > 0 && (
+                        <ul className="work-stack" aria-label="Stack">
+                            {project.stack.map((s) => (
+                                <li key={s} className="tool-tag">{s}</li>
+                            ))}
+                        </ul>
+                    )}
+                    {(links.length > 0 || project.detail) && (
+                        <div className="work-links">
+                            {project.detail && (
+                                <Link to={project.detail} className="btn btn-primary work-btn">
+                                    View case study <ArrowRight className="arrow" size={16} strokeWidth={1.75} aria-hidden="true" />
+                                </Link>
+                            )}
+                            {links.map(([key, url]) => (
+                                <a key={key} href={url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary work-btn">
+                                    {LINK_LABELS[key] || key} <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                                </a>
+                            ))}
+                        </div>
+                    )}
+                </footer>
+            )}
+        </article>
+    );
+};
+
+const Projects = () => {
+    const location = useLocation();
+    const [filter, setFilter] = useState('all');
+
+    useEffect(() => {
+        const id = location.hash.replace('#', '');
+        if (id) {
+            // show everything so the target exists, then scroll once it has rendered
+            const t0 = setTimeout(() => setFilter('all'), 0);
+            const t = setTimeout(() => scrollToId(id), 150);
+            return () => { clearTimeout(t0); clearTimeout(t); };
+        }
+        window.scrollTo(0, 0);
+        return undefined;
+    }, [location.hash]);
+
+    const visible = filter === 'all' ? SECTIONS : SECTIONS.filter((s) => s.id === filter);
+
+    return (
+        <div className="page-projects">
+            <header className="container work-header">
+                <FadeIn>
+                    <p className="eyebrow">Work · {projects.length} projects</p>
+                </FadeIn>
+                <FadeIn delay={0.05}>
+                    <h1 className="display-xl work-title">
+                        Things I’ve <Highlight>built</Highlight>, end to end.
+                    </h1>
+                </FadeIn>
+                <FadeIn delay={0.1}>
+                    <p className="lead work-lead">
+                        Firmware, models, agents and go-to-market systems. Each entry reads the same way: the problem,
+                        how it works, and what changed.
+                    </p>
+                </FadeIn>
+                <FadeIn delay={0.15}>
+                    <div className="filter-chips" role="group" aria-label="Filter projects">
+                        <button
+                            type="button"
+                            className="chip"
+                            aria-pressed={filter === 'all'}
+                            onClick={() => setFilter('all')}
+                        >
+                            All · {projects.length}
+                        </button>
+                        {SECTIONS.map((s) => (
+                            <button
+                                key={s.id}
+                                type="button"
+                                className="chip"
+                                aria-pressed={filter === s.id}
+                                onClick={() => setFilter(s.id)}
+                            >
+                                {s.nav} · {projectsBySection(s.id).length}
+                            </button>
+                        ))}
+                    </div>
+                </FadeIn>
+            </header>
+
+            {visible.map((section) => (
+                <section key={section.id} id={section.id} className="container work-group">
+                    <FadeIn>
+                        <div className="work-group-head">
+                            <span className={SECTION_TONE[section.id]}>{section.nav}</span>
+                            <h2 className="work-group-title serif">{section.title}</h2>
+                            {section.subtitle && <p className="work-group-sub">{section.subtitle}</p>}
+                            {section.note && <p className="work-group-note">{section.note}</p>}
+                        </div>
+                    </FadeIn>
+                    <div className="work-list">
+                        {projectsBySection(section.id).map((project) => (
+                            <FadeIn key={project.id}>
+                                <ProjectArticle project={project} index={projects.indexOf(project) + 1} />
+                            </FadeIn>
+                        ))}
+                    </div>
+                </section>
+            ))}
         </div>
     );
 };

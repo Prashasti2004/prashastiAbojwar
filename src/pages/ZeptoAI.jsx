@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import './ZeptoAI.css';
+import './CaseStudy.css';
 import FadeIn from '../components/FadeIn';
+import Icon from '../components/Icon';
 
 const ZeptoAI = () => {
     useEffect(() => {
@@ -14,24 +16,27 @@ const ZeptoAI = () => {
                 {/* ── HEADER ── */}
                 <FadeIn>
                     <header className="ai-project-header">
-                        <div className="ai-badge">Production AI System</div>
+                        <div className="ai-badge">Independent build</div>
                         <h1 className="ai-project-title">
                             Zepto CEO AI Agent
                         </h1>
                         <p className="ai-project-subtitle">
                             Autonomous Strategic Decision Intelligence System
                         </p>
+                        <p className="not-affiliated-note">
+                            Self-initiated case study built on public information. Not affiliated with or commissioned by any company named.
+                        </p>
                         <p className="ai-project-tagline">
-                            An end-to-end autonomous AI pipeline that monitors business signals daily, detects strategic deltas, performs LLM-driven analysis, and generates board-level executive decision briefs — fully automated, zero human intervention required.
+                            An end-to-end autonomous AI pipeline that monitors business signals daily, detects strategic deltas, performs LLM-driven analysis, and generates board-level executive decision briefs — fully automated.
                         </p>
                         <div className="ai-meta-row">
-                            <span className="ai-meta-item">⚡ n8n Automation</span>
+                            <span className="ai-meta-item"><Icon name="zap" size={18} /> n8n Automation</span>
                             <span className="ai-meta-divider">·</span>
-                            <span className="ai-meta-item">🧠 OpenAI GPT-4</span>
+                            <span className="ai-meta-item"><Icon name="brain" size={18} /> OpenAI GPT-4</span>
                             <span className="ai-meta-divider">·</span>
-                            <span className="ai-meta-item">📊 Google Sheets</span>
+                            <span className="ai-meta-item"><Icon name="chart" size={18} /> Google Sheets</span>
                             <span className="ai-meta-divider">·</span>
-                            <span className="ai-meta-item">☕ Java Logic</span>
+                            <span className="ai-meta-item"><Icon name="java" size={18} /> Java Logic</span>
                         </div>
                     </header>
                 </FadeIn>
@@ -43,22 +48,22 @@ const ZeptoAI = () => {
                         <h2 className="ai-section-title">What This System Does</h2>
                         <div className="overview-cards">
                             <div className="overview-card">
-                                <div className="overview-card-icon">🔄</div>
+                                <div className="overview-card-icon"><Icon name="refresh" size={24} /></div>
                                 <div className="overview-card-title">Daily Autonomous Monitoring</div>
                                 <div className="overview-card-desc">Cron-triggered workflow reads Google Sheets data, detects business metric deltas, and dispatches LLM analysis — every day, automatically.</div>
                             </div>
                             <div className="overview-card">
-                                <div className="overview-card-icon">🧠</div>
+                                <div className="overview-card-icon"><Icon name="brain" size={24} /></div>
                                 <div className="overview-card-title">AI-Driven Delta Analysis</div>
                                 <div className="overview-card-desc">OpenAI Chat Model interprets each metric change, assesses strategic impact, and stores structured intelligence rows in an AI_Analysis sheet.</div>
                             </div>
                             <div className="overview-card">
-                                <div className="overview-card-icon">📋</div>
+                                <div className="overview-card-icon"><Icon name="clipboard" size={24} /></div>
                                 <div className="overview-card-title">Weekly Executive Brief</div>
                                 <div className="overview-card-desc">A second cron workflow aggregates the week's intelligence, triggers an executive brief via OpenAI, and emails it to stakeholders automatically.</div>
                             </div>
                             <div className="overview-card">
-                                <div className="overview-card-icon">🎯</div>
+                                <div className="overview-card-icon"><Icon name="target" size={24} /></div>
                                 <div className="overview-card-title">Decision-Gate Logic</div>
                                 <div className="overview-card-desc">Conditional If Nodes determine whether a brief is worth escalating, ensuring executives only see information that requires their attention.</div>
                             </div>
@@ -86,25 +91,25 @@ const ZeptoAI = () => {
                                 </div>
                                 <div className="flow-arrow">→</div>
                                 <div className="flow-node data">
-                                    <div className="flow-node-icon">📊</div>
+                                    <div className="flow-node-icon"><Icon name="chart" size={24} /></div>
                                     <div className="flow-node-label">Google Sheets</div>
                                     <div className="flow-node-sub">Raw Business Data</div>
                                 </div>
                                 <div className="flow-arrow">→</div>
                                 <div className="flow-node logic">
-                                    <div className="flow-node-icon">⚡</div>
+                                    <div className="flow-node-icon"><Icon name="zap" size={24} /></div>
                                     <div className="flow-node-label">Delta Detection</div>
                                     <div className="flow-node-sub">Java Logic Layer</div>
                                 </div>
                                 <div className="flow-arrow">→</div>
                                 <div className="flow-node ai">
-                                    <div className="flow-node-icon">🧠</div>
+                                    <div className="flow-node-icon"><Icon name="brain" size={24} /></div>
                                     <div className="flow-node-label">OpenAI Analysis</div>
                                     <div className="flow-node-sub">Strategic Interpretation</div>
                                 </div>
                                 <div className="flow-arrow">→</div>
                                 <div className="flow-node output">
-                                    <div className="flow-node-icon">💾</div>
+                                    <div className="flow-node-icon"><Icon name="database" size={24} /></div>
                                     <div className="flow-node-label">AI_Analysis Sheet</div>
                                     <div className="flow-node-sub">Structured Append</div>
                                 </div>
@@ -138,37 +143,37 @@ const ZeptoAI = () => {
 
                             <div className="flow-diagram">
                                 <div className="flow-node trigger">
-                                    <div className="flow-node-icon">📅</div>
+                                    <div className="flow-node-icon"><Icon name="calendar" size={24} /></div>
                                     <div className="flow-node-label">Cron Trigger</div>
                                     <div className="flow-node-sub">Weekly Schedule</div>
                                 </div>
                                 <div className="flow-arrow">→</div>
                                 <div className="flow-node data">
-                                    <div className="flow-node-icon">📚</div>
+                                    <div className="flow-node-icon"><Icon name="library" size={24} /></div>
                                     <div className="flow-node-label">AI_Analysis Sheet</div>
                                     <div className="flow-node-sub">Read Weekly Log</div>
                                 </div>
                                 <div className="flow-arrow">→</div>
                                 <div className="flow-node conditional">
-                                    <div className="flow-node-icon">🔀</div>
+                                    <div className="flow-node-icon"><Icon name="branch" size={24} /></div>
                                     <div className="flow-node-label">If Node</div>
                                     <div className="flow-node-sub">Decision Threshold</div>
                                 </div>
                                 <div className="flow-arrow">→</div>
                                 <div className="flow-node ai">
-                                    <div className="flow-node-icon">🧠</div>
+                                    <div className="flow-node-icon"><Icon name="brain" size={24} /></div>
                                     <div className="flow-node-label">OpenAI Brief Gen</div>
                                     <div className="flow-node-sub">Executive Format</div>
                                 </div>
                                 <div className="flow-arrow">→</div>
                                 <div className="flow-node send">
-                                    <div className="flow-node-icon">📧</div>
+                                    <div className="flow-node-icon"><Icon name="mail" size={24} /></div>
                                     <div className="flow-node-label">Email Dispatch</div>
                                     <div className="flow-node-sub">To Stakeholders</div>
                                 </div>
                                 <div className="flow-arrow">→</div>
                                 <div className="flow-node output">
-                                    <div className="flow-node-icon">🗄️</div>
+                                    <div className="flow-node-icon"><Icon name="archive" size={24} /></div>
                                     <div className="flow-node-label">Weekly_Brief Sheet</div>
                                     <div className="flow-node-sub">Archived</div>
                                 </div>
@@ -204,19 +209,19 @@ const ZeptoAI = () => {
                         <div className="tech-stack-grid">
                             <div className="tech-stack-item">
                                 <div className="tech-stack-category">Automation Platform</div>
-                                <div className="tech-stack-badge automation">⚡ n8n</div>
+                                <div className="tech-stack-badge automation"><Icon name="zap" size={18} /> n8n</div>
                             </div>
                             <div className="tech-stack-item">
                                 <div className="tech-stack-category">Language Model</div>
-                                <div className="tech-stack-badge llm">🧠 OpenAI GPT-4</div>
+                                <div className="tech-stack-badge llm"><Icon name="brain" size={18} /> OpenAI GPT-4</div>
                             </div>
                             <div className="tech-stack-item">
                                 <div className="tech-stack-category">Logic Processing</div>
-                                <div className="tech-stack-badge java">☕ Java Extraction Nodes</div>
+                                <div className="tech-stack-badge java"><Icon name="java" size={18} /> Java Extraction Nodes</div>
                             </div>
                             <div className="tech-stack-item">
                                 <div className="tech-stack-category">Data Layer</div>
-                                <div className="tech-stack-badge sheets">📊 Google Sheets</div>
+                                <div className="tech-stack-badge sheets"><Icon name="chart" size={18} /> Google Sheets</div>
                             </div>
                             <div className="tech-stack-item">
                                 <div className="tech-stack-category">Scheduling</div>
@@ -224,11 +229,11 @@ const ZeptoAI = () => {
                             </div>
                             <div className="tech-stack-item">
                                 <div className="tech-stack-category">Decision Logic</div>
-                                <div className="tech-stack-badge conditional">🔀 Conditional If Nodes</div>
+                                <div className="tech-stack-badge conditional"><Icon name="branch" size={18} /> Conditional If Nodes</div>
                             </div>
                             <div className="tech-stack-item">
                                 <div className="tech-stack-category">Output Channel</div>
-                                <div className="tech-stack-badge email">📧 Email Automation</div>
+                                <div className="tech-stack-badge email"><Icon name="mail" size={18} /> Email Automation</div>
                             </div>
                         </div>
                     </section>
@@ -239,6 +244,9 @@ const ZeptoAI = () => {
                     <section className="ai-section">
                         <div className="ai-section-label">04 / Sample Output</div>
                         <h2 className="ai-section-title">Executive Decision Brief — Proof of Work</h2>
+                        <p className="not-affiliated-note sample-note">
+                            Illustrative output generated on sample data. Figures in this brief are not real company data.
+                        </p>
                         <div className="brief-container">
                             <div className="brief-header">
                                 <div className="brief-meta">
@@ -269,7 +277,7 @@ const ZeptoAI = () => {
                                     <div className="brief-section-block risk">
                                         <div className="brief-section-heading risk-heading">
                                             <span className="brief-section-num">2.0</span>
-                                            ⚠ Strategic Risks
+                                            <Icon name="alert" size={18} /> Strategic Risks
                                         </div>
                                         <div className="brief-risk-item">
                                             <div className="risk-title">Discount Burn — Mumbai</div>
@@ -286,7 +294,7 @@ const ZeptoAI = () => {
                                     <div className="brief-section-block opportunity">
                                         <div className="brief-section-heading opp-heading">
                                             <span className="brief-section-num">3.0</span>
-                                            ✦ Strategic Opportunities
+                                            <Icon name="sparkles" size={18} /> Strategic Opportunities
                                         </div>
                                         <div className="brief-opp-item">
                                             <div className="opp-title">Loyalty Cohort B Retention</div>
@@ -346,7 +354,7 @@ const ZeptoAI = () => {
                             </div>
 
                             <div className="brief-footer-stamp">
-                                AUTO-GENERATED BY ZEPTO CEO AI AGENT · n8n WORKFLOW · CONFIDENTIAL
+                                AUTO-GENERATED BY ZEPTO CEO AI AGENT · n8n WORKFLOW
                             </div>
                         </div>
                     </section>
@@ -356,27 +364,27 @@ const ZeptoAI = () => {
                 <FadeIn delay={0.3}>
                     <section className="ai-section">
                         <div className="ai-section-label">05 / Impact & Value</div>
-                        <h2 className="ai-section-title">Measurable Outcomes</h2>
+                        <h2 className="ai-section-title">What the System Does</h2>
                         <div className="impact-grid">
                             <div className="impact-card">
-                                <div className="impact-num">90%</div>
-                                <div className="impact-label">Reduction in Manual Monitoring Effort</div>
-                                <div className="impact-desc">Replaced daily human review cycles with a fully automated intelligence pipeline.</div>
+                                <div className="impact-num">Daily</div>
+                                <div className="impact-label">Automated Monitoring</div>
+                                <div className="impact-desc">Replaces a manual daily review of business signals with a scheduled, fully automated pipeline.</div>
                             </div>
                             <div className="impact-card">
-                                <div className="impact-num">100%</div>
-                                <div className="impact-label">Autonomous Delta Detection</div>
-                                <div className="impact-desc">Zero human required to identify what changed and why across all tracked business signals.</div>
+                                <div className="impact-num">Δ</div>
+                                <div className="impact-label">Automatic Delta Detection</div>
+                                <div className="impact-desc">Flags what changed and why across every tracked business signal, without anyone having to look first.</div>
                             </div>
                             <div className="impact-card">
-                                <div className="impact-num">5 min</div>
-                                <div className="impact-label">Signal-to-Brief Time</div>
-                                <div className="impact-desc">From raw data to executive-ready document — fully automated in under a business sprint.</div>
+                                <div className="impact-num">End to end</div>
+                                <div className="impact-label">Signal to Brief</div>
+                                <div className="impact-desc">Goes from raw data to an executive-ready document with no manual step in between.</div>
                             </div>
                             <div className="impact-card">
-                                <div className="impact-num">2×</div>
-                                <div className="impact-label">Decision Cycle Speed</div>
-                                <div className="impact-desc">Executives receive structured briefs with pre-formed decision options, cutting deliberation time in half.</div>
+                                <div className="impact-num">Decisions</div>
+                                <div className="impact-label">Ready-to-Act Options</div>
+                                <div className="impact-desc">Each brief ends with structured decision options, owners and deadlines, so review starts from a proposal rather than raw data.</div>
                             </div>
                         </div>
                     </section>
@@ -389,7 +397,7 @@ const ZeptoAI = () => {
                         <h2 className="ai-section-title">What Makes This System Unique</h2>
                         <div className="unique-box">
                             <div className="unique-item">
-                                <div className="unique-icon">🔄</div>
+                                <div className="unique-icon"><Icon name="refresh" size={24} /></div>
                                 <div>
                                     <div className="unique-title">Autonomous Intelligence Loop</div>
                                     <div className="unique-desc">The system runs end-to-end without human initiation — from data reading to email delivery, every step is automated.</div>
@@ -403,21 +411,21 @@ const ZeptoAI = () => {
                                 </div>
                             </div>
                             <div className="unique-item">
-                                <div className="unique-icon">⚙</div>
+                                <div className="unique-icon"><Icon name="settings" size={24} /></div>
                                 <div>
                                     <div className="unique-title">AI + Structured Logic Hybrid</div>
                                     <div className="unique-desc">Combines LLM reasoning power with deterministic Java extraction layers — getting the best of both flexibility and precision.</div>
                                 </div>
                             </div>
                             <div className="unique-item">
-                                <div className="unique-icon">📊</div>
+                                <div className="unique-icon"><Icon name="chart" size={24} /></div>
                                 <div>
                                     <div className="unique-title">Executive-Ready Output Format</div>
                                     <div className="unique-desc">Output is structured as a boardroom document — not raw data or dashboards — directly consumable by decision-makers.</div>
                                 </div>
                             </div>
                             <div className="unique-item">
-                                <div className="unique-icon">🚀</div>
+                                <div className="unique-icon"><Icon name="rocket" size={24} /></div>
                                 <div>
                                     <div className="unique-title">Fully Automated Decision Pipeline</div>
                                     <div className="unique-desc">From cron triggers to email dispatch to archiving — the entire decision pipeline operates without human touchpoints.</div>
@@ -436,7 +444,7 @@ const ZeptoAI = () => {
                             <div className="arch-layer">
                                 <div className="arch-layer-label">Data Layer</div>
                                 <div className="arch-layer-nodes">
-                                    <div className="arch-node sheets">📊 Google Sheets<br /><span>Raw Metrics</span></div>
+                                    <div className="arch-node sheets"><Icon name="chart" size={18} /> Google Sheets<br /><span>Raw Metrics</span></div>
                                 </div>
                             </div>
                             <div className="arch-connector">
@@ -446,8 +454,8 @@ const ZeptoAI = () => {
                             <div className="arch-layer">
                                 <div className="arch-layer-label">Processing Layer</div>
                                 <div className="arch-layer-nodes two">
-                                    <div className="arch-node java">☕ Java Logic<br /><span>Delta Detection + Extraction</span></div>
-                                    <div className="arch-node cond">🔀 If Nodes<br /><span>Decision Gating</span></div>
+                                    <div className="arch-node java"><Icon name="java" size={18} /> Java Logic<br /><span>Delta Detection + Extraction</span></div>
+                                    <div className="arch-node cond"><Icon name="branch" size={18} /> If Nodes<br /><span>Decision Gating</span></div>
                                 </div>
                             </div>
                             <div className="arch-connector">
@@ -457,7 +465,7 @@ const ZeptoAI = () => {
                             <div className="arch-layer">
                                 <div className="arch-layer-label">Intelligence Layer</div>
                                 <div className="arch-layer-nodes">
-                                    <div className="arch-node openai">🧠 OpenAI GPT-4<br /><span>Strategic Analysis + Brief Generation</span></div>
+                                    <div className="arch-node openai"><Icon name="brain" size={18} /> OpenAI GPT-4<br /><span>Strategic Analysis + Brief Generation</span></div>
                                 </div>
                             </div>
                             <div className="arch-connector">
@@ -467,8 +475,8 @@ const ZeptoAI = () => {
                             <div className="arch-layer">
                                 <div className="arch-layer-label">Output Layer</div>
                                 <div className="arch-layer-nodes two">
-                                    <div className="arch-node email-node">📧 Email<br /><span>Executive Brief</span></div>
-                                    <div className="arch-node store-node">🗄️ Sheets Archive<br /><span>Weekly_Brief Log</span></div>
+                                    <div className="arch-node email-node"><Icon name="mail" size={18} /> Email<br /><span>Executive Brief</span></div>
+                                    <div className="arch-node store-node"><Icon name="archive" size={18} /> Sheets Archive<br /><span>Weekly_Brief Log</span></div>
                                 </div>
                             </div>
 
@@ -476,8 +484,8 @@ const ZeptoAI = () => {
                                 <div className="arch-sched-label">Orchestration</div>
                                 <div className="arch-sched-items">
                                     <div className="arch-sched-node">⏰ Daily Cron</div>
-                                    <div className="arch-sched-node">📅 Weekly Cron</div>
-                                    <div className="arch-sched-node">⚡ n8n Engine</div>
+                                    <div className="arch-sched-node"><Icon name="calendar" size={18} /> Weekly Cron</div>
+                                    <div className="arch-sched-node"><Icon name="zap" size={18} /> n8n Engine</div>
                                 </div>
                             </div>
                         </div>
