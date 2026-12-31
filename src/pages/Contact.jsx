@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Download } from 'lucide-react';
+import { Check, Clock, Copy, Download, MapPin } from 'lucide-react';
 import './Contact.css';
 import FadeIn from '../components/FadeIn';
 import Highlight from '../components/Highlight';
@@ -24,7 +24,7 @@ const GithubIcon = () => (
 
 // Reasons drawn from the work on this site.
 const REASONS = [
-    ['You’re working on a hard technical problem', 'where the code and the customer both matter.'],
+    ['You have a hard problem', 'and a customer who needs it solved.'],
     ['You want to build something together', 'from the first commit to the first users.'],
     ['You’re thinking about AI agents or GTM automation', 'and want to compare notes.'],
     ['You just want to swap notes', 'on firmware, models or startups.'],
@@ -56,14 +56,21 @@ const Contact = () => {
                     </FadeIn>
                     <FadeIn delay={0.05}>
                         <h1 className="display-xl contact-title">
-                            Let’s build something <Highlight>together.</Highlight>
+                            Tell me what’s <Highlight>not working.</Highlight>
                         </h1>
                     </FadeIn>
                     <FadeIn delay={0.1}>
                         <p className="lead contact-lead">
-                            I like problems where the code and the customer both matter. If you’re working on one,
-                            or want to build one together, reach out.
+                            I like problems where a customer is stuck and the cause isn’t obvious yet. If you’re
+                            working on one, reach out.
                         </p>
+                    </FadeIn>
+
+                    <FadeIn delay={0.12}>
+                        <ul className="contact-facts" aria-label="Location and availability">
+                            <li><MapPin size={18} strokeWidth={1.75} aria-hidden="true" /> Bengaluru</li>
+                            <li><Clock size={18} strokeWidth={1.75} aria-hidden="true" /> Available immediately</li>
+                        </ul>
                     </FadeIn>
 
                     <FadeIn delay={0.15}>

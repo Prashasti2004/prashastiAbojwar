@@ -1,6 +1,6 @@
 # Prashasti Abojwar · Portfolio
 
-Personal site: software and AI engineering, product work, and projects.
+Personal site: customer problems I’ve worked on, from production firmware to AI workflows.
 
 **Live:** https://prashasti2004.github.io/prashastiAbojwar/
 

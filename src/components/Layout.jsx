@@ -131,7 +131,7 @@ const Layout = ({ children }) => {
                                 Always building <em>something.</em>
                             </h2>
                             <p className="footer-lead">
-                                If you’re working on a hard technical problem, I’d love to talk.
+                                If something’s broken for your customers, I’d love to hear about it.
                             </p>
                         </div>
                         <Link to="/contact" className="btn btn-marigold footer-btn">

@@ -3,8 +3,8 @@ import { ArrowUpRight } from 'lucide-react';
 import './CaseFileCard.css';
 
 const TAG_TONES = {
-    'Product + AI': 'blue',
-    ML: 'sage',
+    'AI workflows': 'blue',
+    'AI product': 'sage',
     Systems: 'marigold',
 };
 

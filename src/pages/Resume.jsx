@@ -14,9 +14,9 @@ const Resume = () => {
                         <div className="resume-header-copy">
                             <p className="eyebrow">Journey · résumé</p>
                             <h1 className="display-xl resume-title">
-                                Aerospace, firmware, <Highlight>then product.</Highlight>
+                                From field failures <Highlight>to AI workflows.</Highlight>
                             </h1>
-                            <p className="lead resume-subtitle">Software Engineer · AI Builder · Product</p>
+                            <p className="lead resume-subtitle">Finding root causes and building the fix, close to the customer.</p>
                         </div>
                         <a href={resumePDF} download="Prashasti_Resume.pdf" className="btn btn-primary">
                             <Download size={18} strokeWidth={1.75} aria-hidden="true" />
@@ -47,50 +47,49 @@ const Resume = () => {
 
                             <div className="resume-item">
                                 <div className="resume-item-header">
-                                    <h3>Product Management</h3>
+                                    <h3>Product Manager</h3>
                                     <span>Jul 2026 – Nov 2026</span>
                                 </div>
-                                <p className="company-name">Epifi (Tetriz)</p>
+                                <p className="company-name">Epifi Technologies (Tetriz.ai), Bengaluru</p>
                                 <ul>
-                                    <li>Built and owned the GTM automation engine: outbound pipeline (Sales Nav → Apollo → HubSpot) and lead scoring on 6.2K+ ICP leads</li>
-                                    <li>Built with Claude, Sales Navigator, Apollo and HubSpot.</li>
-                                    <li>Set up & scaled AI content engine turning daily trend signals into fact-checked blog & LinkedIn posts</li>
-                                    <li>Owned 0→1 social media strategy on Instagram, YouTube & TikTok for organic brand growth</li>
+                                    <li>Built a lead pipeline (Sales Navigator → Apollo → HubSpot) across 6.2K+ leads, matching identities across 4 sources</li>
+                                    <li>Set up HubSpot (9-stage pipeline, Apollo sync) and automated daily reporting to Slack with Google Apps Script</li>
+                                    <li>Designed lead scoring with a quality gate before CRM entry; caught a bug inflating priority for 32 records</li>
+                                    <li>Built an LLM content engine that turns daily trend signals into fact-checked drafts for human approval</li>
                                     <li className="resume-impact">
-                                        <strong>Impact:</strong> 35K+ organic views on a single reel; ~5x outbound reply rate (0.2% → 1.2%) in a month
+                                        <strong>Impact:</strong> Fixed broken A/B tests (variants never split, bot opens inflated), then lifted replies 0.2% → 1.2% in a month
                                     </li>
                                 </ul>
                             </div>
 
                             <div className="resume-item">
                                 <div className="resume-item-header">
-                                    <h3>Software Engineer (Firmware)</h3>
-                                    <span>Jun 2025 - Jul 2026</span>
+                                    <h3>Software Developer</h3>
+                                    <span>Jun 2025 – Jul 2026</span>
                                 </div>
-                                <p className="company-name">Geminus Tech (Client: Toshiba)</p>
+                                <p className="company-name">Geminus Tech (client: Toshiba), Pune</p>
                                 <ul>
-                                    <li>Working on frontend firmware layer for NVMe-based SSD drives deployed in production environments</li>
-                                    <li>Analyzed firmware logs to diagnose post-launch SSD failures impacting enterprise customer deployments</li>
-                                    <li>Implemented root-cause debugging workflows, significantly improving turnaround time for critical issues</li>
-                                    <li>Identify NVMe protocol bottlenecks affecting drive stability, reducing recurring performance escalations</li>
-                                    <li>Worked with SPDK, DPDK and Linux kernel internals; member of an AI research team exploring storage for AI workloads (details under NDA).</li>
+                                    <li>Diagnosed production field failures in enterprise NVMe SSDs by analysing firmware logs</li>
+                                    <li>Handled client escalations on NVMe protocol bottlenecks with Toshiba’s engineering team</li>
+                                    <li>Supported pre-release validation of firmware with Toshiba’s engineering team</li>
                                     <li className="resume-impact">
-                                        <strong>Impact:</strong> Reduced recurring firmware issue turnaround time by 25%, strengthening pre-release validation
+                                        <strong>Impact:</strong> Built a root-cause debugging workflow for recurring issues, cutting turnaround time by 25%
                                     </li>
                                 </ul>
                             </div>
 
                             <div className="resume-item">
                                 <div className="resume-item-header">
-                                    <h3>Software Dev</h3>
-                                    <span>Jun - Jul 2024</span>
+                                    <h3>Software Developer Intern</h3>
+                                    <span>Jun 2024 – Jul 2024</span>
                                 </div>
                                 <p className="company-name">Sensorama Technologies</p>
-                                <p className="item-tagline">Awarded Letter of Recommendation for delivering production-ready, impact-driven system improvements</p>
                                 <ul>
-                                    <li>Designed and optimized touch-based interface for HPLC hardware system, enhancing operational usability</li>
-                                    <li>Re-architected UI workflows to improve navigation clarity and reduce user interaction friction</li>
-                                    <li>Implemented multi-profile storage system enabling personalized configurations and workflow flexibility</li>
+                                    <li>Redesigned the touch interface of an HPLC lab instrument</li>
+                                    <li>Added multi-user profile storage</li>
+                                    <li className="resume-impact">
+                                        <strong>Impact:</strong> Earned a Letter of Recommendation
+                                    </li>
                                 </ul>
                             </div>
                         </section>
@@ -103,20 +102,44 @@ const Resume = () => {
 
                             <div className="resume-item">
                                 <div className="resume-item-header">
-                                    <h3>Image Classifiers</h3>
+                                    <h3>Mic Drop: AI speech coaching web app</h3>
+                                    <span>Dec 2026 – present</span>
+                                </div>
+                                <p className="company-name">2-person team</p>
+                                <ul>
+                                    <li>Co-building a <a href="https://mic-drop-coral.vercel.app" target="_blank" rel="noopener noreferrer">live app</a> scoring speech on 5 skills; 35 of 97 merged PRs, 59 reviews</li>
+                                    <li>Built the recording flow: browser capture (Web Audio), on-device storage (IndexedDB), upload and retry</li>
+                                    <li>Wrote Melody and Volume scoring in Python (NumPy, Praat), normalised to each speaker’s own voice</li>
+                                </ul>
+                            </div>
+
+                            <div className="resume-item">
+                                <div className="resume-item-header">
+                                    <h3>Image Classification: CIFAR-100</h3>
                                     <span>2024</span>
                                 </div>
-                                <p className="company-name">Guide: Prof. Biplab Banerjee</p>
-                                <p className="item-tagline">Conducted structured deep learning experimentation to optimize image classification model performance</p>
+                                <p className="company-name">IIT Bombay · Guide: Prof. Biplab Banerjee</p>
                                 <ul>
-                                    <li>Benchmarked multiple CNN and hybrid architectures, improving classification accuracy by up to 27%</li>
-                                    <li>Applied systematic regularization and model tuning techniques to enhance generalization</li>
+                                    <li>Benchmarked CNN and EfficientNet + ViT hybrids with 12+ regularisers (incl. DropBlock)</li>
                                     <li className="resume-impact">
-                                        <strong>Impact:</strong> Achieved 98.5% satellite image classification accuracy through architecture optimization and experiments
+                                        <strong>Impact:</strong> Up to 27% accuracy gain on CIFAR-100
                                     </li>
                                 </ul>
                             </div>
 
+                            <div className="resume-item">
+                                <div className="resume-item-header">
+                                    <h3>Satellite Image Classification</h3>
+                                    <span>2024</span>
+                                </div>
+                                <p className="company-name">IIT Bombay · Guide: Prof. Biplab Banerjee</p>
+                                <ul>
+                                    <li>Compared dropping and regularisation methods, mainly DropBlock, on CNN architectures</li>
+                                    <li className="resume-impact">
+                                        <strong>Impact:</strong> 98.5% accuracy
+                                    </li>
+                                </ul>
+                            </div>
 
                             <div className="resume-item">
                                 <div className="resume-item-header">
@@ -256,19 +279,19 @@ const Resume = () => {
                                     <h3>Skills</h3>
                                     <div className="skills-badge-list">
                                         <div className="skill-group">
-                                            <span className="skill-label">Systems:</span> C | C++ | Linux | NVMe | SPDK | DPDK | ESP32 / Arduino C | LVGL
+                                            <span className="skill-label">Languages:</span> Python | TypeScript | C | C++ | SQL
                                         </div>
                                         <div className="skill-group">
-                                            <span className="skill-label">ML & Data:</span> Python | NumPy | pandas | NLTK | scikit-learn | CNNs | ViT | Tableau | SQL
+                                            <span className="skill-label">AI:</span> LLM APIs (OpenAI, Groq, Claude) | Whisper | prompt design | output validation | n8n agents | CNNs | ViTs
                                         </div>
                                         <div className="skill-group">
-                                            <span className="skill-label">AI Agents:</span> Claude | RAG | n8n
+                                            <span className="skill-label">Backend & Web:</span> Next.js | React | Node.js | Tailwind CSS | Web Audio API | IndexedDB | REST APIs | NumPy | Praat
                                         </div>
                                         <div className="skill-group">
-                                            <span className="skill-label">Product & GTM:</span> product ownership | outbound | ICP | CRM | content engines | unit economics | KPIs
+                                            <span className="skill-label">Systems:</span> NVMe SSD firmware | log-based debugging | root-cause analysis
                                         </div>
                                         <div className="skill-group">
-                                            <span className="skill-label">Web:</span> React | Next | Node | Express | Redux | Firebase | Jest
+                                            <span className="skill-label">Tools:</span> Git & GitHub | Claude Code | Google Apps Script | HubSpot | Apollo.io | Tableau
                                         </div>
                                     </div>
                                 </div>

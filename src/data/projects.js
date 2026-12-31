@@ -1,122 +1,135 @@
 // Single source of truth for every project shown on the site.
-// Used by Home (featured + "Currently building") and Projects (all sections).
+// Used by Home (featured cards + project count) and Projects (all sections).
+// Keep entries in SECTIONS order: a project's number on the Work page is its place in this list.
 //
 // Fields
 //   id          anchor id, used in /projects#<id>
 //   section     one of the SECTIONS ids below
-//   title, context ("org / guide · year")
-//   problem, how, result   (result only when there is a real one)
+//   title, context
+//   problem, role, built, decision, result, improve   rows for the main projects
+//   how         "How it works" row, used by the shorter entries instead of role/built
+//               (any row that is missing is simply not shown)
 //   stack       array of tag chips
-//   links       { github, demo, post } — only add links that exist
+//   links       { github, demo, post }: only add links that exist
 //   detail      internal route to a full case-study page (optional)
 //   status      'shipped' | 'in-progress'
 //   nda         true → shows a "Details under NDA" note
 //   caseStudy   true → shows an "Independent case study" label
-//   summary     one-liner used on Home cards
-//   type, impact, metric, metricLabel   used by the case-file cards on Home (featured only)
+//   featured    1, 2, 3 → position on Home; needs summary, type, metric, metricLabel
 
 export const SECTIONS = [
-    { id: 'product-ai', nav: 'Product & AI', title: 'Product & AI systems', subtitle: 'Built and owned' },
-    { id: 'ml', nav: 'ML', title: 'Machine learning' },
+    { id: 'product-ai', nav: 'AI systems', title: 'AI systems and workflows' },
     { id: 'systems', nav: 'Systems', title: 'Systems & embedded' },
+    { id: 'ml', nav: 'ML', title: 'Machine learning' },
     { id: 'fullstack', nav: 'Full-stack & Algorithms', title: 'Full-stack & algorithms' },
     {
         id: 'product-thinking',
-        nav: 'Product Thinking',
-        title: 'Product thinking: independent case studies',
+        nav: 'Case studies',
+        title: 'Independent case studies',
         note: 'Self-initiated case studies built on public information. Not affiliated with or commissioned by any company named.',
     },
 ];
 
 export const projects = [
-    // ── A. Product & AI systems ──────────────────────────────────────────
+    // ── A. AI systems ──
     {
         id: 'gtm-engine',
         section: 'product-ai',
         title: 'GTM Automation Engine',
-        context: 'Tetriz (formerly Epifi) · 2026',
-        problem: 'Outbound sales needed a pipeline from lead discovery to demo without manual steps.',
-        how: 'Claude-driven automation over a lead database, an outbound pipeline (Sales Navigator → Apollo → HubSpot), a lead scoring engine, and an AI content engine that turns daily trend signals into fact-checked blog and LinkedIn posts.',
-        stack: ['Claude', 'Sales Navigator', 'Apollo', 'HubSpot'],
-        result: 'Run on 6.2K+ ICP leads; outbound reply rate rose about 5x (0.2% → 1.2%) in a month; 35K+ organic views on a single reel.',
+        context: 'Epifi Technologies (Tetriz.ai) · Jul – Nov 2026',
+        problem: 'Tetriz’s sales team needed a pipeline from lead discovery to demo without manual steps.',
+        role: 'Built the whole go-to-market side myself, for the sales team to use.',
+        built: 'A lead pipeline (Sales Navigator → Apollo → HubSpot) that matches identities across 4 sources, lead scoring, a 9-stage HubSpot pipeline, automated daily reports to Slack, and an LLM content engine that turns daily trend signals into fact-checked drafts for human approval.',
+        // TODO(prashasti): add the trade-off, and an `improve` row
+        decision: 'Put a quality gate before CRM entry, so leads are checked before they reach HubSpot. I also caught a bug inflating priority for 32 records.',
+        result: '6.2K+ leads through the pipeline. After I fixed broken A/B tests (variants never split, bot opens inflated), replies rose from 0.2% to 1.2% in a month.',
+        stack: ['Claude', 'Sales Navigator', 'Apollo', 'HubSpot', 'Google Apps Script', 'Slack'],
         links: {},
         status: 'shipped',
-        featured: true,
-        summary: 'Claude-driven outbound pipeline, lead scoring and AI content engine, built and owned end to end.',
-        type: 'Product + AI',
-        impact: 'Reply rate 0.2% → 1.2% across 6.2K+ leads',
-        metric: '5×',
-        metricLabel: 'outbound reply rate (0.2% → 1.2%)',
-    },
-    {
-        id: 'tetriz-oss',
-        section: 'product-ai',
-        title: 'Tetriz open-source tools (contributor)',
-        context: 'Tetriz · 2026',
-        problem: 'Developer tools for teams using AI coding agents.',
-        how: 'tetriz-harness (Go; recommends and distributes rules, skills, hooks and agents for AI coding harnesses), agent-desk (TypeScript; macOS menu bar app showing AI coding sessions and what agents load), session-intelligence (Go; analyses prompting habits on your own LLM).',
-        stack: ['Go', 'TypeScript'],
-        // TODO(prashasti): link my own PRs
-        links: { github: 'https://github.com/tetriz-ai' },
-        status: 'shipped',
-    },
-    {
-        id: 'sourcing-agent',
-        section: 'product-ai',
-        title: 'Sourcing Agent',
-        context: 'Self-project · 2026',
-        // TODO(prashasti): what it sources and how
-        summary: null,
-        stack: [],
-        links: { post: 'https://lnkd.in/p/dCBqzXyp' },
-        status: 'shipped',
-        building: true,
-    },
-    {
-        id: 'legal-rag',
-        section: 'product-ai',
-        // TODO(prashasti): final name, repo link
-        title: 'Legal RAG Assistant',
-        context: 'With a friend · In progress',
-        how: 'A legal research assistant using retrieval-augmented generation.',
-        summary: 'A legal research assistant using retrieval-augmented generation.',
-        stack: ['RAG', 'LLM'],
-        links: {},
-        status: 'in-progress',
-        building: true,
+        featured: 1,
+        summary: 'Tetriz’s sales team needed leads without the manual work. I built the pipeline, scoring, reporting and AI content engine they used.',
+        type: 'AI workflows',
+        metric: '1.2%',
+        metricLabel: 'reply rate, up from 0.2% in a month',
     },
     {
         id: 'mic-drop',
         section: 'product-ai',
         title: 'Mic Drop',
-        context: 'With a friend · In progress',
-        how: 'An app with exercises that improve communication skills.',
-        summary: 'An app with exercises that improve communication skills.',
-        // TODO(prashasti): stack, repo link
-        stack: [],
-        links: {},
+        context: '2-person team · Dec 2026 – present',
+        problem: 'Help people improve how they speak by showing them what to work on next.',
+        role: 'Co-building it in a 2-person team: 35 of 97 merged PRs and 59 reviews.',
+        built: 'The recording flow (browser capture, on-device storage, upload and retry), plus the Melody and Volume scoring in Python.',
+        decision: 'Scores are normalised to each speaker’s own voice.',
+        result: 'Live web app that scores speech on 5 skills.',
+        stack: ['Next.js', 'React', 'TypeScript', 'Python', 'Web Audio', 'IndexedDB', 'NumPy', 'Praat'],
+        links: { demo: 'https://mic-drop-coral.vercel.app' },
         status: 'in-progress',
-        building: true,
+        featured: 3,
+        summary: 'An AI speech coach that scores how you speak and shows what to work on. Live, and still being built.',
+        type: 'AI product',
+        metric: '5',
+        metricLabel: 'speaking skills scored',
+    },
+    {
+        id: 'tetriz-oss',
+        section: 'product-ai',
+        title: 'Tetriz open-source tools',
+        context: 'Built by the Tetriz team · 2026',
+        problem: 'Developer tools for teams using AI coding agents.',
+        role: 'Product Manager at Tetriz while the team built these. The code is the team’s work.',
+        how: 'tetriz-harness (Go; recommends and distributes rules, skills, hooks and agents for AI coding harnesses), agent-desk (TypeScript; macOS menu bar app showing AI coding sessions and what agents load), session-intelligence (Go; analyses prompting habits on your own LLM).',
+        stack: ['Go', 'TypeScript'],
+        // TODO(prashasti): link my own contribution, if there is a public one
+        links: { github: 'https://github.com/tetriz-ai' },
+        status: 'shipped',
     },
 
-    // ── B. Machine learning ──────────────────────────────────────────────
+    // ── B. Systems & embedded ──
+    {
+        id: 'nvme-firmware',
+        section: 'systems',
+        title: 'NVMe SSD Firmware',
+        context: 'Geminus Tech (client: Toshiba) · Jun 2025 – Jul 2026',
+        problem: 'Enterprise SSDs were failing in the field, and some issues kept coming back.',
+        role: 'Software Developer on the frontend firmware layer, handling client escalations with Toshiba’s engineering team.',
+        built: 'Diagnosed production failures from firmware logs, built a root-cause debugging workflow for recurring issues, and supported pre-release validation.',
+        // TODO(prashasti): add `decision` and `improve` rows if the NDA allows
+        result: 'Cut turnaround on recurring issues by 25%.',
+        stack: ['C', 'NVMe'],
+        links: {},
+        status: 'shipped',
+        nda: true,
+        featured: 2,
+        summary: 'Enterprise SSDs were failing in the field. I traced causes from firmware logs and handled escalations with Toshiba’s engineers.',
+        type: 'Systems',
+        metric: '−25%',
+        metricLabel: 'turnaround on recurring issues',
+    },
+    {
+        id: 'hplc-touch-ui',
+        section: 'systems',
+        title: 'HPLC Instrument Touch UI',
+        context: "Sensorama Technologies (a professor's startup) · Jun–Jul 2024",
+        how: 'Built the touch interface for a stand-alone HPLC lab instrument on an ESP32 with a touch display, including data QA, plus SD-card storage for multiple user profiles.',
+        stack: ['Arduino C', 'ESP32', 'LVGL', 'TFT_eSPI', 'SquareLine Studio'],
+        result: 'Awarded a Letter of Recommendation.',
+        links: {},
+        status: 'shipped',
+    },
+
+    // ── C. Machine learning ──
     {
         id: 'image-classifiers',
         section: 'ml',
         title: 'Image Classifiers: CIFAR-100',
         context: 'Guide: Prof. Biplab Banerjee, IIT Bombay · 2024',
         problem: 'Improve classification accuracy on CIFAR-100.',
-        how: 'Benchmarked ResNet-18 and DenseNet, then an EfficientNet-B7 backbone integrated with a vision transformer and multi-head attention.',
+        how: 'Benchmarked ResNet-18 and DenseNet, then an EfficientNet-B7 backbone integrated with a vision transformer and multi-head attention, with 12+ regularisers including DropBlock.',
         stack: ['Python', 'CNNs', 'ViT'],
         result: '12% and 19% accuracy gains with ResNet-18 and DenseNet; 27% with the EfficientNet-B7 + ViT hybrid.',
         links: {},
         status: 'shipped',
-        featured: true,
-        summary: 'Benchmarked CNNs on CIFAR-100, then built an EfficientNet-B7 + vision transformer hybrid.',
-        type: 'ML',
-        impact: '+27% accuracy with EfficientNet-B7 + ViT',
-        metric: '+27%',
-        metricLabel: 'accuracy with EfficientNet-B7 + ViT',
     },
     {
         id: 'satellite-classification',
@@ -141,39 +154,7 @@ export const projects = [
         status: 'shipped',
     },
 
-    // ── C. Systems & embedded ────────────────────────────────────────────
-    {
-        id: 'nvme-firmware',
-        section: 'systems',
-        title: 'NVMe SSD Firmware',
-        context: 'Geminus Tech (client: Toshiba Software India) · Jun 2025 – Jul 2026',
-        problem: 'Frontend firmware layer for NVMe SSDs in production.',
-        how: 'Diagnosed post-launch failures from firmware logs, built root-cause debugging workflows, and found NVMe protocol bottlenecks behind recurring escalations. Worked with SPDK, DPDK and Linux kernel internals; member of an AI research team exploring storage for AI workloads.',
-        stack: ['C', 'NVMe', 'SPDK', 'DPDK', 'Linux'],
-        result: 'Cut turnaround on recurring firmware issues by 25%.',
-        links: {},
-        status: 'shipped',
-        nda: true,
-        featured: true,
-        summary: 'Frontend firmware for production NVMe SSDs: log-driven root-cause debugging and protocol bottlenecks.',
-        type: 'Systems',
-        impact: 'Cut turnaround on recurring issues by 25%',
-        metric: '−25%',
-        metricLabel: 'turnaround on recurring firmware issues',
-    },
-    {
-        id: 'hplc-touch-ui',
-        section: 'systems',
-        title: 'HPLC Instrument Touch UI',
-        context: "Sensorama Technologies (a professor's startup) · Jun–Jul 2024",
-        how: 'Built the touch interface for a stand-alone HPLC lab instrument on an ESP32 with a touch display, including data QA, plus SD-card storage for multiple user profiles.',
-        stack: ['Arduino C', 'ESP32', 'LVGL', 'TFT_eSPI', 'SquareLine Studio'],
-        result: 'Awarded a Letter of Recommendation.',
-        links: {},
-        status: 'shipped',
-    },
-
-    // ── D. Full-stack & algorithms ───────────────────────────────────────
+    // ── D. Full-stack & algorithms ──
     {
         id: 'track-opts',
         section: 'fullstack',
@@ -230,7 +211,7 @@ export const projects = [
         status: 'shipped',
     },
 
-    // ── E. Product thinking: independent case studies ────────────────────
+    // ── E. Independent case studies ──
     {
         id: 'shadow-project',
         section: 'product-thinking',
@@ -274,7 +255,8 @@ export const projects = [
     },
 ];
 
-export const featuredProjects = projects.filter((p) => p.featured);
-export const buildingProjects = projects.filter((p) => p.building);
-export const shippedCount = projects.filter((p) => p.status === 'shipped').length;
+export const projectCount = projects.length;
+export const featuredProjects = projects
+    .filter((p) => p.featured)
+    .sort((a, b) => a.featured - b.featured);
 export const projectsBySection = (sectionId) => projects.filter((p) => p.section === sectionId);

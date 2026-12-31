@@ -4,9 +4,9 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import './Projects.css';
 import FadeIn from '../components/FadeIn';
 import Highlight from '../components/Highlight';
-import { SECTIONS, projects, projectsBySection } from '../data/projects';
+import { SECTIONS, projects, projectCount, projectsBySection } from '../data/projects';
 
-const LINK_LABELS = { github: 'GitHub', demo: 'Demo', post: 'Post' };
+const LINK_LABELS = { github: 'GitHub', demo: 'Live app', post: 'Post' };
 
 const SECTION_TONE = {
     'product-ai': 'tag',
@@ -29,8 +29,12 @@ const ProjectArticle = ({ project, index }) => {
     const links = Object.entries(project.links || {}).filter(([, url]) => url);
     const rows = [
         ['Problem', project.problem],
+        ['My role', project.role],
+        ['What I built', project.built],
         ['How it works', project.how],
+        ['Key decision', project.decision],
         ['Result', project.result],
+        ['What I’d improve', project.improve],
     ].filter(([, v]) => v);
 
     return (
@@ -110,17 +114,17 @@ const Projects = () => {
         <div className="page-projects">
             <header className="container work-header">
                 <FadeIn>
-                    <p className="eyebrow">Work · {projects.length} projects</p>
+                    <p className="eyebrow">Work · {projectCount} projects</p>
                 </FadeIn>
                 <FadeIn delay={0.05}>
                     <h1 className="display-xl work-title">
-                        Things I’ve <Highlight>built</Highlight>, end to end.
+                        Problems I’ve <Highlight>worked on.</Highlight>
                     </h1>
                 </FadeIn>
                 <FadeIn delay={0.1}>
                     <p className="lead work-lead">
-                        Firmware, models, agents and go-to-market systems. Each entry reads the same way: the problem,
-                        how it works, and what changed.
+                        Customer problems first, then earlier projects and independent case studies. The main entries
+                        cover the problem, my part in it, and what changed.
                     </p>
                 </FadeIn>
                 <FadeIn delay={0.15}>
@@ -131,7 +135,7 @@ const Projects = () => {
                             aria-pressed={filter === 'all'}
                             onClick={() => setFilter('all')}
                         >
-                            All · {projects.length}
+                            All · {projectCount}
                         </button>
                         {SECTIONS.map((s) => (
                             <button

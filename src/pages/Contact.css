@@ -159,3 +159,22 @@
     .copy-field input { font-size: 15px; }
     .contact-links .btn { flex: 1 1 auto; }
 }
+
+/* Location and availability */
+.contact-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink-2);
+}

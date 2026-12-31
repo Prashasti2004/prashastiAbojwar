@@ -274,64 +274,6 @@
     margin: 6px 0 10px;
 }
 
-/* Currently building */
-.building-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
-}
-
-.building-card {
-    height: 100%;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 28px;
-    min-height: 220px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    color: var(--ink);
-    transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
-}
-
-.building-card:hover { transform: translateY(-4px); box-shadow: var(--e2); }
-
-.building-title {
-    margin: 0;
-    font-size: 21px;
-    letter-spacing: -0.02em;
-}
-
-.building-desc {
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--ink-2);
-    padding-right: 32px;
-}
-
-.building-arrow {
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--r-pill);
-    border: 1.5px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
-}
-
-.building-card:hover .building-arrow {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
-}
-
 /* ── Responsive ─────────────────────────────────────────────────── */
 @media (max-width: 1100px) {
     .sticky-note { width: 132px; padding: 12px 12px 14px; }

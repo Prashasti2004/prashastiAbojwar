@@ -9,7 +9,7 @@ import SectionHeader from '../components/SectionHeader';
 import CaseFileCard from '../components/CaseFileCard';
 import profileImage from '../assets/profile.png';
 import resumePDF from '../assets/Prashasti_resume.pdf';
-import { featuredProjects, buildingProjects, shippedCount } from '../data/projects';
+import { featuredProjects, projectCount } from '../data/projects';
 
 const GITHUB_URL = 'https://github.com/Prashasti2004';
 
@@ -17,23 +17,23 @@ const GITHUB_URL = 'https://github.com/Prashasti2004';
 const NOTES = [
     { id: 'iit', big: 'IIT Bombay', small: "B.Tech Aerospace '25", tone: 'night', rotate: -6, pos: 'n-tl' },
     { id: 'nvme', big: 'NVMe', small: 'SSD firmware for Toshiba', tone: 'sage', rotate: 5, pos: 'n-tr' },
-    { id: 'gtm', big: '5×', small: 'outbound reply rate, AI GTM engine', tone: 'marigold', rotate: 3, pos: 'n-bl' },
-    { id: 'shipped', big: String(shippedCount), small: 'projects shipped', tone: 'paper', rotate: -3, pos: 'n-br' },
+    { id: 'gtm', big: '1.2%', small: 'reply rate, up from 0.2%', tone: 'marigold', rotate: 3, pos: 'n-bl' },
+    { id: 'projects', big: String(projectCount), small: 'projects on this site', tone: 'paper', rotate: -3, pos: 'n-br' },
 ];
 
 const EXPERIENCE = [
     {
         role: 'Product Manager',
-        org: 'Tetriz (Epifi)',
-        dates: 'Jul – Nov 2026',
-        text: 'Built and owned an AI GTM engine across 6.2K+ leads.',
+        org: 'Epifi Technologies (Tetriz.ai)',
+        dates: 'Jul 2026 – Nov 2026',
+        text: 'Built the go-to-market engine the sales team used: lead pipeline, scoring, reporting and AI content.',
         pill: '0.2% → 1.2% reply rate',
     },
     {
-        role: 'Software Engineer',
+        role: 'Software Developer',
         org: 'Geminus Tech (client: Toshiba)',
         dates: 'Jun 2025 – Jul 2026',
-        text: 'NVMe SSD firmware: root-cause debugging from firmware logs and protocol bottlenecks.',
+        text: 'Diagnosed production SSD failures from firmware logs and handled client escalations.',
         pill: '−25% issue turnaround',
     },
 ];
@@ -67,27 +67,26 @@ const Home = () => {
                     <FadeIn>
                         <p className="status-pill">
                             <span className="status-dot" aria-hidden="true" />
-                            <span><strong>Now</strong> · building AI agents of my own</span>
+                            <span><strong>Now</strong> · building Mic Drop, an AI speech coach</span>
                         </p>
                     </FadeIn>
                     <FadeIn delay={0.05}>
-                        <p className="hero-hello">Hi, I’m <strong>Prashasti Abojwar</strong> —</p>
+                        <p className="hero-hello">Hi, I’m <strong>Prashasti Abojwar</strong>.</p>
                         <h1 className="display-xl hero-title">
-                            I build products end to end, from the code to the <Highlight>customer.</Highlight>
+                            I find what’s broken for customers, then <Highlight>build the fix.</Highlight>
                         </h1>
                     </FadeIn>
                     <FadeIn delay={0.1}>
                         <p className="lead hero-lead">
-                            As a software engineer I wrote NVMe SSD firmware for Toshiba and trained deep learning
-                            models at IIT Bombay. As a product manager at Tetriz I built and owned an AI-driven
-                            go-to-market engine that lifted outbound reply rates 5x. Right now I’m building AI agents
-                            of my own and looking for the next problem to take 0→1.
+                            At Geminus Tech I debugged production SSD failures and handled client escalations for
+                            Toshiba. At Tetriz I built the AI workflows behind its go-to-market: the lead pipeline,
+                            scoring, reporting and content engine its sales team used.
                         </p>
                     </FadeIn>
                     <FadeIn delay={0.15}>
                         <div className="hero-actions">
                             <Link to="/projects" className="btn btn-primary">
-                                See what I’ve built <ArrowRight className="arrow" size={18} strokeWidth={1.75} aria-hidden="true" />
+                                See the problems I’ve solved <ArrowRight className="arrow" size={18} strokeWidth={1.75} aria-hidden="true" />
                             </Link>
                             <a href={resumePDF} download="Prashasti_Resume.pdf" className="btn btn-secondary">
                                 <Download size={18} strokeWidth={1.75} aria-hidden="true" /> Résumé PDF
@@ -98,7 +97,7 @@ const Home = () => {
                         </div>
                     </FadeIn>
                     <FadeIn delay={0.2}>
-                        <p className="mono hero-roles">SOFTWARE ENGINEER · AI BUILDER · PRODUCT</p>
+                        <p className="mono hero-roles">ROOT CAUSES · CLIENT ESCALATIONS · AI WORKFLOWS</p>
                     </FadeIn>
                 </div>
 
@@ -132,7 +131,7 @@ const Home = () => {
             <section className="container home-section">
                 <div className="section-row">
                     <FadeIn>
-                        <SectionHeader num="01" eyebrow="Selected work" title={<>Code, models <em>and customers</em></>} />
+                        <SectionHeader num="01" eyebrow="Selected work" title={<>Problem first, <em>then the fix</em></>} />
                     </FadeIn>
                     <FadeIn delay={0.05}>
                         <Link to="/projects" className="text-link">
@@ -162,7 +161,7 @@ const Home = () => {
                 <div className="container home-section">
                     <div className="section-row">
                         <FadeIn>
-                            <SectionHeader num="02" eyebrow="Experience" title={<>Engineer <em>and</em> product owner</>} />
+                            <SectionHeader num="02" eyebrow="Experience" title={<>Close to the <em>customer</em></>} />
                         </FadeIn>
                         <FadeIn delay={0.05}>
                             <Link to="/resume" className="text-link">
@@ -183,31 +182,6 @@ const Home = () => {
                             </FadeIn>
                         ))}
                     </div>
-                </div>
-            </section>
-
-            {/* ── Currently building ──────────────────────────────── */}
-            <section className="container home-section">
-                <div className="section-row">
-                    <FadeIn>
-                        <SectionHeader num="03" eyebrow="Currently building" title={<>On the <Highlight>workbench</Highlight></>} />
-                    </FadeIn>
-                </div>
-                <div className="building-grid">
-                    {buildingProjects.map((p, i) => (
-                        <FadeIn key={p.id} delay={i * 0.07}>
-                            <Link to={`/projects#${p.id}`} className="building-card">
-                                <span className={`tag ${p.status === 'in-progress' ? 'tag-marigold' : 'tag-sage'}`}>
-                                    {p.status === 'in-progress' ? 'In progress' : 'Shipped'}
-                                </span>
-                                <h3 className="building-title">{p.title}</h3>
-                                {p.summary && <span className="building-desc">{p.summary}</span>}
-                                <span className="building-arrow" aria-hidden="true">
-                                    <ArrowUpRight size={18} strokeWidth={1.75} />
-                                </span>
-                            </Link>
-                        </FadeIn>
-                    ))}
                 </div>
             </section>
         </div>
