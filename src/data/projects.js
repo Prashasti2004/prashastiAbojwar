@@ -1,5 +1,5 @@
 // Single source of truth for every project shown on the site.
-// Used by Home (featured cards + project count) and Projects (all sections).
+// Used by Home (featured cards) and Projects (all sections).
 // Keep entries in SECTIONS order: a project's number on the Work page is its place in this list.
 //
 // Fields

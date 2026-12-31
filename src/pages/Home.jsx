@@ -9,7 +9,7 @@ import SectionHeader from '../components/SectionHeader';
 import CaseFileCard from '../components/CaseFileCard';
 import profileImage from '../assets/profile.png';
 import resumePDF from '../assets/Prashasti_resume.pdf';
-import { featuredProjects, projectCount } from '../data/projects';
+import { featuredProjects } from '../data/projects';
 
 const GITHUB_URL = 'https://github.com/Prashasti2004';
 
@@ -17,8 +17,6 @@ const GITHUB_URL = 'https://github.com/Prashasti2004';
 const NOTES = [
     { id: 'iit', big: 'IIT Bombay', small: "B.Tech Aerospace '25", tone: 'night', rotate: -6, pos: 'n-tl' },
     { id: 'nvme', big: 'NVMe', small: 'SSD firmware for Toshiba', tone: 'sage', rotate: 5, pos: 'n-tr' },
-    { id: 'gtm', big: '1.2%', small: 'reply rate, up from 0.2%', tone: 'marigold', rotate: 3, pos: 'n-bl' },
-    { id: 'projects', big: String(projectCount), small: 'projects on this site', tone: 'paper', rotate: -3, pos: 'n-br' },
 ];
 
 const EXPERIENCE = [

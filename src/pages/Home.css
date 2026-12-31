@@ -162,8 +162,6 @@
 
 .n-tl { left: -8px; top: 110px; }
 .n-tr { right: -12px; top: 56px; }
-.n-bl { left: -20px; bottom: 96px; }
-.n-br { right: -16px; bottom: 150px; }
 
 /* ── Proof strip ────────────────────────────────────────────────── */
 .proof-inner {
@@ -279,9 +277,7 @@
     .sticky-note { width: 132px; padding: 12px 12px 14px; }
     .note-big { font-size: 24px; }
     .n-tl { left: -4px; }
-    .n-bl { left: -8px; }
     .n-tr { right: -4px; }
-    .n-br { right: -6px; }
 }
 
 /* One column: the portrait comes first so it is on the first screen */
@@ -296,7 +292,7 @@
     .hero-title { max-width: 15ch; }
 }
 
-/* Phones: portrait, then the copy, then the notes as a 2 × 2 grid */
+/* Phones: portrait, then the copy, then the notes side by side */
 @media (max-width: 768px) {
     .hero {
         grid-template-columns: 1fr 1fr;
